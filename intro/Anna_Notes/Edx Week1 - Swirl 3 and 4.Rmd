@@ -1,0 +1,284 @@
+---
+title: "Edx: Stats and R - Swirl 3 and 4"
+author: "K A Breimann"
+date: "11/05/2026"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+
+```{r load packages, warning=FALSE}
+
+library(swirl)
+
+```
+
+# Week 1 -  Using Swirl Sessions 3 and 4
+This could take some time! 
+
+ 1: Basic Building Blocks      2: Workspace and Files     
+ 3: Sequences of Numbers       4: Vectors                 
+ 5: Missing Values             6: Subsetting Vectors      
+ 7: Matrices and Data Frames   8: Logic                   
+ 9: Functions                 10: lapply and sapply       
+11: vapply and tapply         12: Looking at Data         
+13: Simulation                14: Dates and Times         
+15: Base Graphics        
+
+# Sequences of Numbers
+
+In this lesson, you'll learn how to create sequences of numbers in R.
+
+```{r easy sequence}
+
+1:20
+
+# Sequence of real numbers
+pi:10
+
+# Counts backwards
+15:1
+
+
+```
+
+The result is a vector of real numbers starting with pi (3.142...) and increasing
+in increments of 1. The upper limit of 10 is never reached, since the next number in
+our sequence would be greater than 10.
+The : operator creates a sequence by increments of 1, stopping when it passes 
+the endpoint.
+
+Note: To get help on an operator, enclose it in back ticks like this:  ?`:`
+You can also use normal quotes.
+
+### Seq()
+For more control over a sequence, use seq()
+
+```{r seq}
+
+# 1 to 20
+seq(1:20)
+
+# Create a vector of numbers ranging from 0 to 10, incremented by 0.5
+
+seq(0, 10, by = 0.5)
+
+# OR
+
+seq(0, 10, by = 0.5)
+
+
+```
+
+
+### Changing the length
+
+```{r length}
+
+#  a sequence of 30 numbers between 5 and 10. seq(5, 10, length=30
+my_seq <- seq(5, 10, length = 30)
+
+# To confirm that my_seq has length 30, we can use length()
+length(my_seq)
+ 
+# We want to generate a sequence of integers from 1 to N, where N represents
+# the length of the my_seq vector
+
+1:length(my_seq)
+
+seq(1, length(my_seq))
+
+
+# along_with() creates a sequence of indices the same length as my_seq.
+# SAfer than the other versions
+seq(along.with = my_seq)
+
+
+# Often used in loops
+for (i in seq(along.with = my_seq)) {
+  print(my_seq[i])
+}
+
+
+# ALTERNATIVE SYNTAX
+seq_along(my_seq)
+
+```
+
+
+If R has a built-in function for a particular task, it's likely that function 
+is highly optimized for that purpose and is your best option. As you become a 
+more advanced R programmer, you'll design your own functions to perform tasks, 
+when there are no better options. 
+
+### Using rep() to Replicate
+```{r rep()}
+
+# A vector with 40 zeros
+rep(0, times = 40)
+
+
+# or with a repeated pattern
+rep(c(0,1,2), times =10)
+
+# vector to contain 10 zeros, then 10 ones, then 10 twos.
+rep(c(0,1,2), each = 10)
+
+
+```
+
+
+# 03 Vectors Again
+
+The simplest and most common data structure in R is the vector. Vectors come in
+two different flavours: atomic vectors and lists. 
+
+An atomic vector contains only one data type, whereas a list may contain multiple data types. 
+
+
+## Atomic Vectors
+
+Types of atomic vectors include: numeric, logical, character, integer and complex
+
+### Logical 
+The `<` and `>=` symbols in these examples are called 'logical operators'. Other logical
+operators include `>`, `<=`, `==` for exact equality, and `!=` for inequality.
+
+```{r logical atomic vectors}
+
+num_vect <- c(0.5, 55, -10, 6 )
+
+# create a variable called tf that gets the result of num_vect < 1, 
+# which is read as 'num_vect is less than 1'.
+# Produces a vector of Boolean values as to whether each element 
+# satisfies the condition
+
+tf <- num_vect <1
+
+# Another example
+num_vect >= 6
+
+
+```
+
+The `<` and `>=` symbols in these examples are called 'logical operators'. 
+Other logical operators include `>`, `<=`, `==` for exact equality, and 
+`!=` for inequality.
+
+If we have two logical expressions, A and B, we can ask whether at least one is 
+TRUE with A | B (logical 'or' a.k.a. 'union') or whether they are both TRUE with
+A & B (logical 'and' a.k.a.'intersection'). 
+Lastly, !A is the negation of A and is TRUE when A is FALSE.
+
+### Character Vectors and paste()
+
+Character vectors are also very common in R. Double quotes are used to distinguish character
+objects, as in the following example.
+
+```{r paste character atomic vectors}
+
+
+my_char <- c("My", "name", "is")
+
+# Use paste to add a character
+# The `collapse` argument to the paste() function tells R that when we join the 
+# elements of the my_char vector, we'd like to separate them with single spaces.
+
+paste(my_char, collapse = " ")
+
+# To add (or 'concatenate') your name to the end of my_char, use the c() function 
+
+my_name <- c(my_char, "Anna")
+
+my_name
+
+paste(my_name, collapse = " ")
+
+```
+
+In the previous example, we used the paste() function to collapse elements in a 
+single character vector. 
+
+paste() can also be used to join elements of multiple character vectors. In the
+simplest case, we can join two character vectors that are each of length 1 
+(i.e. join two words).
+
+
+
+```{r paste continued}
+
+
+paste("Hello", "world!", sep = " ")
+
+# A slightly more complicated example
+# see what happens when we join two vectors of equal length using paste()
+
+paste(1:3, c("X","Y","Z"), sep = "")
+
+# Try paste(LETTERS, 1:4, sep = "-"), where LETTERS is a predefined variable 
+# in R containing a character vector of all 26 letters in the English alphabet
+
+paste(LETTERS, 1:4, sep ="-")
+
+# Since the character vector LETTERS is longer than the numeric vector 1:4, R 
+# recycles, or repeats, 1:4 until it matches the length of LETTERS.
+# the numeric vector 1:4 gets 'coerced' into a character vector by the
+# paste() function.
+
+```
+
+
+### Appending Vectors
+
+```{r how to append}
+
+x <- c(1, 2, 3)
+y <- c(4, 5)
+
+z <- c(x, y)
+z
+
+# OR
+x <- c(x, y)
+x
+
+# Add 6 to the end
+x <- c(x, 6)
+
+
+
+```
+
+
+append() lets you insert values into a vector at a specific position.
+x → original vector
+values → what to add
+after → position after which to insert
+
+Note that vectors in R are immutable-ish, so append() returns a new vector. 
+Vectors behave like immutable objects from the user’s perspective, even though 
+R sometimes modifies memory internally for efficiency.
+
+```{r append() function}
+
+x <- c(1, 2, 3)
+
+append(x, 4) # Adds a 4 to the end
+
+append(x, 99, after = 1) # Adds 99 after position 1
+
+
+# Multiple values
+append(x, c(7, 8), after = 2)
+
+
+
+```
+
+
+
+## Lists
