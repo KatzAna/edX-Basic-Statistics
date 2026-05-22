@@ -114,6 +114,9 @@ Inf / Inf
 In this lesson, we'll see how to extract elements from a vector based on some 
 conditions that we specify.
 
+Subsetting means: selecting some elements from an existing object. Here, the 
+object is the vector and the subset is the collection of elements you want to keep.
+
  For example, we may only be interested in the first 20 elements of a vector, 
  or only the elements that are not NA, or only those that are positive or 
  correspond to a specific variable of interest. By the end of this lesson, 
@@ -133,29 +136,172 @@ x[1:10]
 ```
 
 
-Index vectors come in four different flavors -- logical vectors, vectors of 
+Index vectors come in four different flavours -- logical vectors, vectors of 
 positive integers, vectors of negative integers, and vectors of character strings
 each of which we'll cover in this lesson.
 
 ## Index with Logical Vectors
 
 
+Recall that `!` gives us the negation of a logical expression, so
+!is.na(x) can be read as 'is not NA'. Therefore, if we want to create a vector 
+called y that contains all of the non-NA values from x, we can use
+y <- x[!is.na(x)]. 
+
+
+This means: "Give me the elements of x where the condition is true"
+
+So the brackets are performing indexing/subsetting of x. R keeps only the 
+positions where the logical value is TRUE. So y becomes a new vector containing 
+only the non-missing values from x.
+
+```{r negate is.na}
+
+y <- x[!is.na(x)]
+y
+
+```
+
+
+Recall that the expression y > 0 will give us a vector of logical values the 
+same length as y, with TRUEs corresponding to values of y that are greater than 
+zero and FALSEs corresponding to values of y that are less than or equal to zero.
+
+Subsetting the expression returns values that are not FALSE
+
 ```{r logical vectors}
 
-```
-
-## Index withPositive / Negative Integers
-
-```{r vector index with positive / negative numbers}
+# Returns Booleans
+y > 0
 
 
-```
-
-## Index of Character Strings
-
-```{r vector index with characters}
+# Returns values that test as TRUE
+y[y > 0]
 
 
 ```
 
+NOTE: If my vector contains NA values (such as within x), NAs will be returned 
+as NA for the test of >0 and so remain in the vector. NA is a place holder for 
+an unknown quantity.
 
+
+```{r test subsetting x}
+
+x[x>0]
+
+```
+
+We could do combine our code so we don't require a copy of x. 
+i.e. request only values of x that are both not missing and greater than zero
+
+```{r combine operations on x}
+
+x[!is.na(x) & x > 0]
+
+```
+
+
+## Subsetting using Positive / Negative integers
+
+R uses 'one-based indexing', which means the first element of a vector 
+is considered element 1.
+To retrieve elements 3, 5 and 7 from x, just subset their positions as a vector
+
+```{r subset by index position}
+
+x[c(3,5,7)]
+
+```
+
+
+You should always make sure that what you are asking for is within the bounds 
+of the vector you're working with. R gives unhelpful results if you try.
+
+In R, positive indices specify positions to include, and 0 is defined as 
+“include nothing” so it returns an empty vector. It's equivalent to x[c()]. 
+So x[0] is actually a valid instruction, not an error
+
+```{r subsetting out of bounds}
+
+x[0]
+
+x[3000]
+
+```
+
+
+Discount some index numbers by using the minus sign.
+
+Example: Return all of x except for values at index 2 and 10
+
+```{r exclude indices}
+
+x[c(-2, -10)]
+
+# Alternative
+
+x[-c(2, 10)]
+
+
+```
+
+## Named Elements
+
+Create a numeric vector with three named elements
+
+
+```{r vector with named elements}
+
+vect <- c(foo = 11, bar = 2, norf = NA)
+vect
+
+```
+
+
+We can also get the names of vect by passing vect as an argument to the names() 
+function. 
+
+```{r get vector names}
+
+names(vect)
+
+```
+
+
+Alternatively, we can create an unnamed vector and add names later
+
+```{r add vector names}
+
+vect2 <- c(11,2,NA)
+
+names(vect2)<- c("foo", "bar", "norf")
+
+vect2
+
+```
+
+
+Check whether the two vectors are identical
+
+```{r compare vectors}
+
+identical(vect, vect2)
+
+```
+
+Now to retrieve vector values using their names 
+e.g. the element named "bar" and then the elements "bar" and "foo"
+
+```{r retrieve values by name}
+vect["bar"]
+
+vect[ c("foo", "bar")]
+
+```
+
+
+Now you know all four methods of sub-setting data from vectors. Different 
+approaches are best in different scenarios.
+
+#### When in doubt, try it out!

@@ -3,13 +3,14 @@ title: "Edx: Stats and R - Swirl 1 and 2"
 author: "K A Breimann"
 date: "11/05/2026"
 output: html_document
+editor_options: 
+  markdown: 
+    wrap: 72
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
-
-
 
 ```{r install packages, warning=FALSE}
 
@@ -24,52 +25,53 @@ library(swirl)
 
 ```
 
-# Week 1 -  Using Swirl Sessions 1 and 2
-This could take some time! 
+# Week 1 - Using Swirl Sessions 1 and 2
 
- 1: Basic Building Blocks      2: Workspace and Files     
- 3: Sequences of Numbers       4: Vectors                 
- 5: Missing Values             6: Subsetting Vectors      
- 7: Matrices and Data Frames   8: Logic                   
- 9: Functions                 10: lapply and sapply       
-11: vapply and tapply         12: Looking at Data         
-13: Simulation                14: Dates and Times         
-15: Base Graphics        
+This could take some time!
+
+1: Basic Building Blocks 2: Workspace and Files\
+3: Sequences of Numbers 4: Vectors\
+5: Missing Values 6: Subsetting Vectors\
+7: Matrices and Data Frames 8: Logic\
+9: Functions 10: lapply and sapply\
+11: vapply and tapply 12: Looking at Data\
+13: Simulation 14: Dates and Times\
+15: Base Graphics
 
 ### Instructions
+
 swirl() starts an interactive introduction to R
 
-When you are at the R prompt:
--- Typing skip() allows you to skip the current question.
--- Typing play() lets you experiment with R on your own; swirl will ignore what
-    you do... until you type nxt() which will regain swirl's attention.
--- Typing bye() causes swirl to exit. Your progress will be saved.
--- Typing main() returns you to swirl's main menu.
--- Typing info() displays these options again.
+When you are at the R prompt: -- Typing skip() allows you to skip the
+current question. -- Typing play() lets you experiment with R on your
+own; swirl will ignore what you do... until you type nxt() which will
+regain swirl's attention. -- Typing bye() causes swirl to exit. Your
+progress will be saved. -- Typing main() returns you to swirl's main
+menu. -- Typing info() displays these options again.
 
 # Swirl R Programming Section
 
 ## 01 Basic Building Blocks
 
-In this lesson, we will explore some basic building blocks of the R  programming
-language.
+In this lesson, we will explore some basic building blocks of the R
+programming language.
 
 If at any point you'd like more information on a particular topic
-related to R, you can type help.start() at the prompt, which will
-open a menu of resources (either within RStudio or your default web
-browser, depending on your setup)
+related to R, you can type help.start() at the prompt, which will open a
+menu of resources (either within RStudio or your default web browser,
+depending on your setup)
 
-Any object that contains data is called a data structure and numeric vectors are
-the simplest type of data structure in R. In fact, even a single number is 
-considered a vector of length one.
+Any object that contains data is called a data structure and numeric
+vectors are the simplest type of data structure in R. In fact, even a
+single number is considered a vector of length one.
 
-The easiest way to create a vector is with the c() function, which stands for 
-'concatenate' or 'combine'.
+The easiest way to create a vector is with the c() function, which
+stands for 'concatenate' or 'combine'.
 
-If you have questions about a function, you can access R's help files via 
-the `?` command. For example, if you want more information on the c() function, 
-type ?c without the parentheses that normally follow a function name.
-
+If you have questions about a function, you can access R's help files
+via the `?` command. For example, if you want more information on the
+c() function, type ?c without the parentheses that normally follow a
+function name.
 
 Now add the contents of vector z to a new vector
 
@@ -82,9 +84,8 @@ c(z, 555, z)
 
 ```
 
-Numeric vectors can be used in arithmetic expressions. Type the following to see
-what happens: z * 2 + 100.
-
+Numeric vectors can be used in arithmetic expressions. Type the
+following to see what happens: z \* 2 + 100.
 
 ```{r vectors 2}
 
@@ -97,38 +98,38 @@ abs(c(1, -2, 3, -4))
 The formula is applied to all numbers in the vector...
 
 ### Using Operators
-x^2 means 'x squared'. To take the square root, use sqrt() and to get the 
-absolute value, use the abs() function.
 
-The absolute value is the magnitude, so a positive value doesn't change and a 
-negative value is converted into a positive value.
+x\^2 means 'x squared'. To take the square root, use sqrt() and to get
+the absolute value, use the abs() function.
 
+The absolute value is the magnitude, so a positive value doesn't change
+and a negative value is converted into a positive value.
 
-f you have two vectors with the same length, R performs the arithmetic operation
-element-by-element (`+`, `-`, `*`, etc.). If the vectors are of different lengths,
-R 'recycles' the shorter vector until it is the same length as the longer vector.
+f you have two vectors with the same length, R performs the arithmetic
+operation element-by-element (`+`, `-`, `*`, etc.). If the vectors are
+of different lengths, R 'recycles' the shorter vector until it is the
+same length as the longer vector.
 
-When we did z * 2 + 100 in our earlier example, z was a vector of length 3, but
-technically 2 and 100 are each vectors of length 1. What R really computes is: 
-z * c(2, 2, 2) + c(100, 100, 100).
+When we did z \* 2 + 100 in our earlier example, z was a vector of
+length 3, but technically 2 and 100 are each vectors of length 1. What R
+really computes is: z \* c(2, 2, 2) + c(100, 100, 100).
 
-
-If the length of the shorter vector does not divide evenly into the length of 
-the longer vector, R will still apply the 'recycling' method, but will throw 
-a warning to let you know something fishy might be going on.
-
+If the length of the shorter vector does not divide evenly into the
+length of the longer vector, R will still apply the 'recycling' method,
+but will throw a warning to let you know something fishy might be going
+on.
 
 ## 02 Workspace and Files
 
-R provides a common API (a common set of commands) for interacting with files, 
-that way your code will work across different kinds of Operating Systems.
+R provides a common API (a common set of commands) for interacting with
+files, that way your code will work across different kinds of Operating
+Systems.
 
 ### Directory Related Commands
+
 Find the current working directory your R session is using with getwd().
-List all the objects in your local workspace with ls()
-List all files in your working directory using list.files() or dir().
-
-
+List all the objects in your local workspace with ls() List all files in
+your working directory using list.files() or dir().
 
 ```{r Working Directory}
 
@@ -156,22 +157,24 @@ dir.create("testdir")
 
 ```
 
+We assigned the value of the current working directory to a variable
+called "old.dir". This allows us to reset the working directory to its
+original later on.
 
-We assigned the value of the current working directory to a variable called 
-"old.dir". This allows us to reset the working directory to its original later on.
+It is often helpful to save the settings that you had before you began
+an analysis and then go back to them at the end. This trick is often
+used within functions; you save, say, the par() settings that you
+started with, mess around, and then set them back to the original values
+at the end.
 
-It is often helpful to save the settings that you had before you
-began an analysis and then go back to them at the end. This trick is often used
-within functions; you save, say, the par() settings that you started with, mess
-around, and then set them back to the original values at the end. 
+This isn't the same as what we have done here, but seems similar enough
+to mention.
 
-This isn't the same as what we have done here, but seems similar enough to mention.
+Check out the help page for list.files with the command ?list.files. One
+of the most helpful parts of any R help file is the "See Also" section.
 
-Check out the help page for list.files with the command ?list.files.  One of the
-most helpful parts of any R help file is the "See Also" section. 
-
-Using the args() function on a function name is also a handy way to see what 
-arguments a function can take.
+Using the args() function on a function name is also a handy way to see
+what arguments a function can take.
 
 ```{r Exercise}
 
@@ -216,10 +219,10 @@ file.path("folder1", "folder2", "myfile.txt")
 ```
 
 #### NOTE
-If you are running a program that loops through a series of files and does some
-processing on each one, you will want to check to see that each exists before 
-you try to process it.
 
+If you are running a program that loops through a series of files and
+does some processing on each one, you will want to check to see that
+each exists before you try to process it.
 
 #### Create a folder structure
 
@@ -235,8 +238,6 @@ dir.create(file.path("testdir2", "testdir3"), recursive = TRUE)
 
 #### Explanation for recursive = TRUE
 
-R tries to create testdir3 inside testdir2, but if testdir2 doesn’t exist yet,
-it fails. recursive = TRUE tells R to create any missing parent directories.
-
-
-
+R tries to create testdir3 inside testdir2, but if testdir2 doesn’t
+exist yet, it fails. recursive = TRUE tells R to create any missing
+parent directories.

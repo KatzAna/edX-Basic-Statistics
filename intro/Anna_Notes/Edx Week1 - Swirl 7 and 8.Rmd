@@ -1,0 +1,255 @@
+---
+title: "Edx: Stats and R - Swirl 7 and 8"
+author: "K A Breimann"
+date: "22/05/2026"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+
+```{r load packages, warning=FALSE}
+
+library(swirl)
+
+```
+
+# Week 1 -  Using Swirl Sessions 7 and 8
+This could take some time! 
+
+ 1: Basic Building Blocks      2: Workspace and Files     
+ 3: Sequences of Numbers       4: Vectors                 
+ 5: Missing Values             6: Sub-setting Vectors      
+ 7: Matrices and Data Frames   8: Logic                   
+ 9: Functions                 10: lapply and sapply       
+11: vapply and tapply         12: Looking at Data         
+13: Simulation                14: Dates and Times         
+15: Base Graphics     
+
+
+# Lesson 7: Matrices and Data Frames
+In this lesson, we'll cover matrices and data frames. Both represent 'rectangular' 
+data types, meaning that they are used to store tabular data, with rows and columns.
+
+The main difference is that matrices can only contain a single class of data, 
+whilst data frames can consist of many different classes of data.
+
+Let's create a vector containing the numbers 1 to 20 using the `:` operator. 
+Store the result in a variable called my_vector.
+
+```{r vectors and dimensions}
+
+# Create a vecor of numbers 1 to 20
+# You don't need to use c() although it's not technically wrong
+ my_vector <- 1:20
+
+# What is the length?
+length(my_vector)
+
+# What about its dimensions?
+dim(my_vector)
+
+
+```
+
+dim() tells us the dimensions of an object. 
+The dimensions of the vector are NULL because it doesn't HAVE a dimension!
+It does have a length though.
+
+But, what happens if we give my_vector a `dim` attribute? dim() can be used to 
+get or set dimensions...
+
+```{r set dimension}
+
+# Set dimension: i.e. 4 rows and 5 columns
+dim(my_vector)<- c(4,5)
+
+# Check dimension
+dim(my_vector)
+
+# View all attributes of the vector
+attributes(my_vector)
+
+
+```
+
+The vector now displays the data in rows and columns. Is it still a vector? The
+answer is no. Confirm this by using the class() function
+
+```{r vector becomes matrix}
+
+my_vector
+
+class(my_vector)
+
+```
+
+
+Let's rename our object before it gets confusing!
+```{r rename to my_matrix}
+
+my_matrix <- my_vector
+
+
+
+```
+
+The previous code illustrates the fact that a matrix is simply an atomic vector 
+with a dimension attribute. A more direct method of creating the same matrix uses
+the matrix() function.
+
+```{r introducing matrix()}
+
+my_matrix2 <- matrix(data = 1:20, nrow = 4, ncol = 5)
+
+identical(my_matrix, my_matrix2)
+
+
+```
+
+ Now, imagine that the numbers in our table represent some measurements from a 
+ clinical experiment, where each row represents one patient and each column 
+ represents one variable for which measurements were taken.
+
+We may want to label the rows, so that we know which numbers belong to each 
+patient in the experiment. One way to do this is to add a column to the matrix, 
+which contains the names of all four people.
+
+Let's start by creating a character vector containing the names of our patients 
+-- Bill, Gina, Kelly, and Sean. Store the result in a variable called patients.
+
+```{r Name rows and columns}
+
+patients <- c("Bill", "Gina", "Kelly", "Sean")
+
+
+```
+
+
+Now we'll use the cbind() function to 'combine columns'. Don't worry about 
+storing the result in a new variable. Just call cbind() with two arguments -- 
+the patients vector and my_matrix.
+
+```{r cbind to combine columns}
+
+cbind(patients, my_matrix)
+
+```
+
+
+There is something fishy about our result! Combining the character vector with 
+our matrix of numbers caused everything to be enclosed in double quotes. We're 
+left with a matrix of character strings, which is no good.
+
+Remember: matrices can only contain ONE class of data. Therefore, when we tried
+to combine a character vector with a numeric matrix, R was forced to 'coerce' 
+the numbers into characters, hence the double quotes.
+
+This is called 'implicit coercion', because we didn't ask for it.
+
+So, we're still left with the question of how to include the names
+of our patients in the table without destroying the integrity of our numeric data. 
+
+Use data.frame()
+
+```{r create data frame}
+
+my_data <- data.frame(patients, my_matrix)
+
+my_data
+
+class(my_data)
+
+```
+
+
+Behind the scenes, the data.frame() function takes any number of
+arguments and returns a single object of class `data.frame` that
+is composed of the original objects.
+
+The class() function confirms our newly created data frame.
+
+It's also possible to assign names to the individual rows and columns of a 
+data frame, which presents another possible way of determining which row of 
+values in our table belongs to each patient.
+
+But, let's solve a different problem by assigning names to the columns of our data
+frame so that we know what type of measurement each column represents.
+
+Since we have six columns (including patient names), we'll need to first create 
+a vector containing one element for each column.
+Create a character vector called cnames that contains the following values 
+-- "patient", "age", "weight", "bp", "rating", "test".
+
+Then use the colnames() function to set the `colnames` attribute for our data 
+frame. This is similar to the way we used the dim() function earlier in this lesson.
+
+```{r Add column names to data frame}
+
+cnames <- c("patient", "age", "weight", "bp", "rating", "test")
+
+colnames(my_data) <- cnames
+
+my_data
+
+```
+
+In this lesson, you learned the basics of working with two very important and 
+common data structures -- matrices and data frames.
+
+## Lesson 8: Logic
+
+This is a a short introduction to logical operations in R. There are two logical
+values in R, also called Boolean values, TRUE and FALSE. 
+
+You can construct logical expressions which will evaluate to either TRUE or FALSE.
+
+The equality operator is represented by two equals signs `==`. 
+
+```{r testing equality}
+
+# Equality
+
+TRUE == TRUE
+
+# Use parentheses
+
+(FALSE == TRUE) == FALSE
+
+6 == 7
+
+# Less than
+6 < 7
+
+# Less than or equal  to
+10 <= 10
+
+!5 == 7
+
+5 != 7
+
+```
+
+
+
+ At some point you may need to examine relationships between
+multiple logical expressions. This is where the AND operator and
+the OR operator come in.
+
+Let's look at how the AND operator works. There are two AND
+operators in R, `&` and `&&`. Both operators work similarly, if
+the right and left operands of AND are both TRUE the entire
+| expression is TRUE, otherwise it is FALSE. For example, TRUE &
+| TRUE evaluates to TRUE. Try typing FALSE & FALSE to how it is
+| evaluated.
+
+> FALSE & FALSE
+[1] FALSE
+
+You can use the `&` operator to evaluate AND across a vector. The
+`&&` version of AND only evaluates the first member of a vector.
+Let's test both for practice. 
+Type the expression TRUE & c(TRUE, FALSE, FALSE).

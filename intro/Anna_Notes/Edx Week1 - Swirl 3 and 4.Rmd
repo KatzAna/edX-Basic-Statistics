@@ -57,6 +57,7 @@ You can also use normal quotes.
 
 ### Seq()
 For more control over a sequence, use seq()
+The syntax is: seq(from, to, by)
 
 ```{r seq}
 
@@ -106,6 +107,10 @@ for (i in seq(along.with = my_seq)) {
 
 # ALTERNATIVE SYNTAX
 seq_along(my_seq)
+
+
+# Specify how many values you want within the range
+seq(0, 1, length.out = 5)
 
 ```
 
