@@ -1,0 +1,126 @@
+---
+title: "Edx: Stats and R - Swirl 9"
+author: "K A Breimann"
+date: "25/05/2026"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+
+```{r load packages, warning=FALSE}
+
+library(swirl)
+
+```
+
+# Week 1 -  Using Swirl Session 9
+This could take some time! 
+
+ 1: Basic Building Blocks      2: Workspace and Files     
+ 3: Sequences of Numbers       4: Vectors                 
+ 5: Missing Values             6: Sub-setting Vectors      
+ 7: Matrices and Data Frames   8: Logic                   
+ 9: Functions                 10: lapply and sapply       
+11: vapply and tapply         12: Looking at Data         
+13: Simulation                14: Dates and Times         
+15: Base Graphics     
+
+
+# Lesson 9: Functions
+
+Functions are one of the fundamental building blocks of the R language. 
+They are small pieces of reusable code that can be treated like any other R object.
+
+Functions are usually characterised by the name of the function followed by parentheses.
+Example: the Sys.Date() function returns a string representing today's date.
+
+```{r functions 1}
+
+Sys.Date()
+
+mean(c(2,4,5))
+
+```
+
+Most functions in R return a value. Functions like Sys.Date() return a value
+based on your computer's environment, while other functions manipulate input 
+data in order to compute a return value.
+
+The mean() function takes a vector of numbers as input, and returns the average 
+of all of the numbers in the input vector.
+
+Inputs to functions are often called arguments. Providing arguments to a function
+is also sometimes called passing arguments to that function. Arguments you want
+to pass to a function go inside the function's parentheses. 
+
+Functions usually take arguments which are variables that the function operates 
+on. 
+
+#### A boring function
+
+```{r boring function}
+
+boring_function <- function(x) {
+  x
+}
+
+```
+
+
+Now that you've created your first function let's test it! 
+
+
+```{r test function}
+
+boring_function('My first function!')
+
+```
+
+
+If you want to see the source code for any function, just type the function name 
+without any arguments or parentheses. Let's try this out with the function you 
+just created. Type: boring_function to view its source code.
+
+```{r more boring function}
+
+boring_function
+
+
+```
+
+
+#### my_mean function
+
+```{r my_mean function}
+
+my_mean <- function(my_vector) {
+  # Write your code here!
+  
+  sum(my_vector)/length(my_vector)
+  # Remember: the last expression evaluated will be returned! 
+}
+
+# TEst
+my_mean(c(4,5,10))
+
+```
+
+
+### Add default values
+
+Next, let's try writing a function with default arguments. You can set default 
+values for a function's arguments, and this can be useful if you think someone
+who uses your function will set a certain argument to the same value most of the
+time.
+
+```{r default values}
+
+
+```
+
+
+

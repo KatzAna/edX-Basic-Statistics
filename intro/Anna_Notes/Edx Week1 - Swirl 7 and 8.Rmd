@@ -234,22 +234,192 @@ TRUE == TRUE
 ```
 
 
-
  At some point you may need to examine relationships between
 multiple logical expressions. This is where the AND operator and
 the OR operator come in.
 
-Let's look at how the AND operator works. There are two AND
-operators in R, `&` and `&&`. Both operators work similarly, if
-the right and left operands of AND are both TRUE the entire
-| expression is TRUE, otherwise it is FALSE. For example, TRUE &
-| TRUE evaluates to TRUE. Try typing FALSE & FALSE to how it is
-| evaluated.
+Let's look at how the AND operator works. 
 
-> FALSE & FALSE
-[1] FALSE
+There are two AND operators in R, `&` and `&&`. Both operators work similarly, if
+the right and left operands of AND are both TRUE the entire expression is TRUE, 
+otherwise it is FALSE. For example, TRUE & TRUE evaluates to TRUE. 
+
+```{r truthies and falsies}
+
+FALSE & FALSE
+
+TRUE & TRUE
+
+
+```
+
 
 You can use the `&` operator to evaluate AND across a vector. The
 `&&` version of AND only evaluates the first member of a vector.
-Let's test both for practice. 
-Type the expression TRUE & c(TRUE, FALSE, FALSE).
+
+
+The OR operator follows a similar set of rules. The `|` version of OR evaluates 
+OR across an entire vector, while the `||` version of OR only evaluates the 
+first member of a vector.
+
+In Windows, ALT + 124 will give |
+
+```{r logical expressions and vectors}
+
+TRUE & c(TRUE, FALSE, FALSE)
+
+
+
+```
+
+
+
+An expression using the OR operator will evaluate to TRUE if the left operand 
+or the right operand is TRUE. If both are TRUE, the expression will evaluate to 
+TRUE, however if neither are TRUE, then the expression will be FALSE.
+
+
+Logical operators can be chained together just like arithmetic  operators 
+e.g. `6 != 10 && FALSE && 1 >= 2` or `TRUE || 5 < 9.3 || FALSE` are perfectly 
+normal.
+ 
+All AND operators are evaluated before OR operators. Let's look at an example 
+of an ambiguous case. 
+ 
+Which of the following expressions evaluates to FALSE?
+ 
+ 
+```{r order of logical expressions}
+
+5 > 8 || 6 != 8 && 4 > 3.9
+
+
+ 6 >= -9 && !(6 > 7) && !(!TRUE)
+ FALSE || TRUE && 6 != 4 || 9 > 4
+ !(8 > 4) ||  5 == 5.0 && 7.8 >= 7.79
+ FALSE && 6 >= 6 || 7 >= 8 || 50 <= 49.5
+ 
+ 
+
+
+
+```
+ 
+ 
+ 
+ Which one of the following expressions evaluates to TRUE?
+ 
+```{r order of expressions more examples}
+
+
+FALSE || TRUE && FALSE
+TRUE && 62 < 62 && 44 >= 44
+99.99 > 100 || 45 < 7.3 || 4 != 4.0
+TRUE && FALSE || 9 >= 4 && 3 < 6
+
+```
+ 
+ 
+### functions for logical expressions
+
+The function isTRUE() takes one argument. If that argument evaluates to TRUE, 
+the function will return TRUE. Otherwise, the function will return FALSE. 
+
+Which of the following evaluates to TRUE?
+
+```{r functions for logical expressions}
+
+!isTRUE(4 < 3)
+isTRUE(3)
+!isTRUE(8 != 5)
+isTRUE(!TRUE)
+isTRUE(NA)
+
+```
+ 
+ 
+ The function identical() will return TRUE if the two R objects passed to it as 
+ arguments are identical.
+ 
+```{r identical}
+identical('twins','twins')
+
+```
+ 
+ 
+ You should also be aware of the xor() function, which takes two arguments. The
+ xor() function stands for exclusive OR. If one argument evaluates to TRUE and 
+ one argument evaluates to FALSE, then this function will return TRUE, otherwise
+ it will return FALSE.
+ 
+```{r xor}
+
+ xor(5 == 6, !FALSE)
+
+```
+ 
+ 
+ If both arguments are TRUE, xor(TRUE, TRUE) will evaluate to FALSE.
+ Which of the following evaluates to FALSE?
+ 
+```{r more xor}
+
+xor(!isTRUE(TRUE), 6 > -1)
+xor(4 >= 9, 8 != 8.0)
+xor(identical(xor, 'xor'), 7 == 7.0)
+xor(!!TRUE, !!FALSE)
+
+```
+ 
+ 
+#### Examine a logical vector
+ 
+The vector `ints` is a random sampling of integers from 1 to 10
+without replacement. Let's say we wanted to ask some logical
+questions about contents of ints. If we type ints > 5, we will
+get a logical vector corresponding to whether each element of
+ints is greater than 5.
+
+```{r sampling for an example}
+
+ints <- sample(10)
+
+ints
+
+ints >5
+
+```
+ 
+ 
+ We can use the resulting logical vector to ask other questions about ints. The 
+ which() function takes a logical vector as an argument and returns the indices 
+ of the vector that are TRUE. 
+ 
+```{r which are TRUE}
+
+which(ints > 7)
+
+```
+ 
+Like the which() function, the functions any() and all() take logical vectors as
+their argument. The any() function will return TRUE if one or more of the 
+elements in the logical vector is TRUE. The all() function will return TRUE if 
+every element in the logical vector is TRUE.
+
+```{r}
+
+# Are any elements of ints are less than zero?
+any(ints>0)
+
+# Are all elements of ints greater than zero?
+
+all(ints > 0)
+
+
+```
+
+ 
+ 
+ 
+ 
+ 
