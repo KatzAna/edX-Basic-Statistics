@@ -32,6 +32,9 @@ This could take some time!
 
 # Lesson 9: Functions
 
+"To understand computations in R, two slogans are helpful: 1. Everything that 
+exists is an object. 2. Everything that happens is a function call."
+
 Functions are one of the fundamental building blocks of the R language. 
 They are small pieces of reusable code that can be treated like any other R object.
 
@@ -117,9 +120,197 @@ values for a function's arguments, and this can be useful if you think someone
 who uses your function will set a certain argument to the same value most of the
 time.
 
-```{r default values}
+```{r increment() function with default value }
+
+# increment() 
+
+# This function will take two arguments: "number" and
+# "by" where "number" is the digit I want to increment and "by" is the amount I
+# want to increment "number" by. 
+
+# Most of the time I want to use this function to increase the
+# number by one. 
 
 
+increment <- function(number, by = 1){
+    number + by
+ }
+
+# Increment 6 by the default value
+increment(6)
+
+# Specify incrementation as 2
+increment(10, 2)
+
+
+```
+
+
+```{r remainder() function with default value }
+
+
+remainder <- function(num, divisor=2) {
+  # Write your code here!
+  # Remember: the last expression evaluated will be returned! 
+  
+  num %% divisor
+}
+
+# Test
+remainder(2001)
+
+remainder(2001, 7)
+remainder(11,5)
+
+```
+
+NOTE:
+You can explicitly specify arguments in a function. When you designate argument 
+values by name, the ordering of the arguments becomes unimportant. 
+You can try this out by typing: remainder(divisor = 11, num = 5).
+
+```{r remainder() function with explicit value }
+
+ remainder(divisor = 11, num = 5)
+
+
+```
+
+
+ ### Arguments and Partial Matches
+ 
+ R can also partially match arguments. 
+ Try typing  R can also partially match arguments. Try typing remainder(4, div = 2) 
+ to see this feature in action.
+
+ 
+```{r remainder() partially match arguments}
+
+remainder(4, div = 2)
+
+```
+ 
+ Use the args() function to see arguments connected to a function
+ 
+```{r see function arguments}
+
+args(remainder)
+
+```
+ 
+
+### Pass Functions as Arguments
+
+NOTE: You can pass functions as arguments! This is a very powerful concept
+ 
+Let's say you define the following functions:
+```{r pass functions as arguments}
+
+# Add two numbers
+ add_two_numbers <- function(num1, num2){
+   num1 + num2
+ }
+
+# Multiply two numbers
+ multiply_two_numbers <- function(num1, num2){
+  num1 * num2
+ }
+ 
+# Example function using a function
+ some_function <- function(func){
+   func(2, 4)
+ }
+ 
+ 
+```
+
+
+We  can use the argument "func" like a function inside of  "some_function()."
+some_function(add_two_numbers) will evaluate to 6, while
+some_function(multiply_two_numbers) will evaluate to 8.
+
+```{r evaluate a function example}
+
+# Function that accepts a function as an argument
+evaluate <- function(func, dat){
+ 
+  func(dat)
+}
+
+# Example
+# Find standard deviation of a vector
+evaluate(sd, c(1.4, 3.6, 7.9, 8.8))
+
+```
+
+
+### Anonymous Functions
+
+The idea of passing functions as arguments to other functions is an important 
+and fundamental concept in programming.
+ 
+You can pass a function as an argument without first defining the passed function. 
+Functions that are not named are known as anonymous functions.
+ 
+Let's use the evaluate function to explore how anonymous functions work. 
+For the first argument of the evaluate function we're going to write a tiny 
+function that fits on one line. In the second argument we'll pass some data to
+the tiny anonymous function in the first argument.
+
+```{r anonymous function}
+
+evaluate(function(x){x+1}, 6)
+
+```
+
+The first argument is a tiny anonymous function that takes one argument `x` 
+and returns `x+1`. We passed the number 6 into this function so the entire 
+expression evaluates to 7.
+Another example: 
+use evaluate() along with an anonymous function to return the first element of 
+the vector c(8, 4, 0). Your anonymous function should only take one argument 
+which should be a variable`x`
+Next, return the last value
+
+```{r further anonymous functions}
+
+evaluate(function(x){x[1]}, c(8,4,0))
+
+evaluate(function(x){x[length(x)]}, c(8,4,0))
+
+```
+
+
+### Paste() to concatenate strings
+
+Use ?paste for details
+the paste() function inserts a space between strings by default, but you can choose a different separator
+
+Numbers ae automatically converted to text
+
+NOTE: paste0() concatenates without separators
+
+
+```{r concatenate strings}
+
+paste("Hello", "World")
+
+paste("Hello", "World", sep = "_")
+
+paste("2026", "06", "21", sep = "/")
+
+# Useful for plots
+ship <- "Ark Royal"
+paste("Vessel:", ship)
+
+
+title <- paste("Degree Centrality for", ship)
+title
+
+
+# Create file name
+year <- 2026
+paste("report_", year, ".csv", sep = "")
 ```
 
 

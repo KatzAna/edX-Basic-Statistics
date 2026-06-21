@@ -1,0 +1,76 @@
+---
+title: "Notes on Concepts Using R"
+author: "K A Breimann"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Standard Deviation
+
+Function to calculate it is: sd(aVector)
+
+R calculates the sample standard deviation by default (dividing by n−1, not n).
+
+The standard deviation is the square root of the variance: variance measures how
+spread out a set of values is around the mean, so a variance of 0 means every 
+value is identical. The larger the variance, the more dispersed the values are.
+
+Standard deviation is the square root of Variance. THe value is given in original
+units, which is easier to understand.
+
+### Variance Step by step
+
+Note: Variance is measured in squared units
+
+Get the mean of the vector
+Calculate the deviations from the mean for each number
+e.g. 2 would be -3, 10 would be +5
+
+Square each deviation result: this stops positive and negative deviations from 
+cancelling each other out. Squaring also gives more weight to values that are far
+from the mean.
+
+Find the average of these squared deviations
+
+
+```{r useful functions for sd}
+
+
+x <- c(2,4,6,8)
+
+# Get the mean
+mean(x)
+
+# Get variance
+var(x)
+
+# Get sd
+sd(x)
+
+# sd long hand
+
+sqrt(var(x))
+
+# Remove any NA values before calculating sd
+sd(x, na.rm = TRUE)
+
+
+```
+
+
+```{r more functions}
+
+mean(x)
+median(x)
+range(x)
+summary(x)
+
+```
+
+
+
+
